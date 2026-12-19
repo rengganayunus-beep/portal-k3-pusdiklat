@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Bulanan K3 · Portal K3 Pusdiklat</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root{ --brand:#047857; --topbar:#0A4595; --bg:#F4F6FA; --ink:#17212E; --mute:#5B6B82; --line:#D9E0EA; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px}
+  .stickyHead{position:sticky;top:0;z-index:5}
+  .topbar{background:var(--topbar);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
+  .topbar a{color:#fff;text-decoration:none;opacity:.9;font-size:13px}
+  .topbar a:hover{opacity:1;text-decoration:underline}
+  .topbar .judul{font-weight:700;font-size:15px;flex:1}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;padding:14px 16px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px #0003}
+  .toolbar label{font-size:12.5px;color:var(--mute);display:flex;flex-direction:column;gap:3px;font-weight:600}
+  .toolbar select,.toolbar input[type=text]{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+  .toolbar .pisah{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
+  .btn{font:inherit;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:8px;border:none;cursor:pointer}
+  .btn-cetak{background:var(--brand);color:#fff}
+  .btn-cetak:hover{background:#065F46}
+  .status{font-size:12.5px;color:var(--mute)}
+  .wrap{max-width:100%;overflow-x:auto;padding:18px}
+  #laporanArea{background:#fff;padding:22px;min-width:1700px;margin:0 auto;box-shadow:0 1px 4px #0002}
+
+  .lapKop{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .lapKopLogo{display:block;height:40px;width:112px;object-fit:contain;flex:0 0 auto}
+  .lapKopTeks b{display:block;font-size:13px}
+  .lapKopTeks span{display:block;font-size:12px;font-weight:700}
+  .lapJudul{text-align:center;font-weight:800;font-size:14px;margin-top:4px}
+  .lapPeriode{text-align:center;font-size:12.5px;margin-top:2px;margin-bottom:12px}
+
+  table.lapTabel{width:100%;border-collapse:collapse;font-size:9.5px}
+  table.lapTabel th,table.lapTabel td{border:1px solid #333;padding:3px 4px;text-align:center;vertical-align:middle}
+  table.lapTabel tbody td{padding-top:11px;padding-bottom:11px}
+  table.lapTabel thead th{background:#DCE6F5;font-weight:700}
+  table.lapTabel td.unit{text-align:left;white-space:nowrap}
+  table.lapTabel tr.total td{background:#FFF3C4;font-weight:800}
+  table.lapTabel td.num{font-variant-numeric:tabular-nums}
+
+  .catatan{margin-top:14px;font-size:11px}
+  .catatan b{display:block;margin-bottom:2px}
+  .catatanKoef{border-collapse:collapse;margin:2px 0 0 20px}
+  .catatanKoef td{padding:1px 6px 1px 0;border:none}
+  .catatanKoef td:first-child{min-width:140px}
+  .ttd{display:flex;justify-content:space-between;margin-top:26px;font-size:12px}
+  .ttd .kolom{width:260px;text-align:center}
+  .ttd .ruang{height:90px}
+  .ttd .nama{font-weight:700;text-decoration:underline}
+
+  .halaman{min-width:1250px}
+  .lampiranHead{text-align:right;font-size:10.5px;line-height:1.4;margin-bottom:10px}
+  .halJudul{text-align:center;font-weight:800;font-size:14px;margin-top:4px;line-height:1.5}
+  table.lapTabel2{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:14px}
+  table.lapTabel2 th,table.lapTabel2 td{border:1px solid #333;padding:5px 6px;text-align:center;vertical-align:middle}
+  table.lapTabel2 th:first-child,table.lapTabel2 td:first-child{width:26px}
+  table.lapTabel2 thead th{background:#DCE6F5;font-weight:700}
+  table.lapTabel2 td.kiri{text-align:left}
+  table.lapTabel2 td.nihilCell{font-weight:800;letter-spacing:2px;color:#555}
+  table.lapTabelForm tbody tr:first-child td{height:70px}
+  table.lapTabel2 tr.footTotal td{background:#F2F2F2;font-weight:700}
+  .subJudul{font-weight:700;font-size:12px;margin:18px 0 2px}
+  .halTtd{display:flex;justify-content:space-between;margin-top:30px;font-size:12px}
+  .halTtd .kolom{width:260px;text-align:center}
+  .halTtd .ruang{height:90px}
+  .halTtd .nama{font-weight:700;text-decoration:underline}
+
+  @media print{
+    *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+    .topbar,.toolbar,.no-print{display:none !important}
+    body{background:#fff}
+    .wrap{padding:0;overflow:visible}
+    #laporanArea{box-shadow:none;padding:6px;min-width:0;width:100%}
+    table.lapTabel{font-size:7.2px}
+    table.lapTabel th,table.lapTabel td{padding:1.5px 2px}
+    table.lapTabel tbody td{padding-top:5px;padding-bottom:5px}
+    table.lapTabel2{font-size:9.5px}
+    thead{display:table-header-group}
+    tr{page-break-inside:avoid}
+    .halaman{page-break-after:always;min-width:0}
+    .halaman:last-child{page-break-after:auto}
+    @page{size:A4 landscape;margin:8mm}
+  }
+
+  /* ---------- Gerbang Google Sign-In (pilot gas-pro-api) ---------- */
+  #gateOverlay{position:fixed;inset:0;background:var(--topbar);display:flex;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:18px;color:#fff;font-family:Arial,Helvetica,sans-serif}
+  #gateOverlay .kotak{background:#fff;color:var(--ink);border-radius:14px;padding:32px 36px;max-width:360px;text-align:center;box-shadow:0 12px 40px #0005}
+  #gateOverlay h1{font-size:17px;margin:0 0 6px}
+  #gateOverlay p{font-size:13px;color:var(--mute);margin:0 0 18px}
+  #gateStatus{font-size:12.5px;color:var(--mute);min-height:18px;margin-top:10px}
+  #gateStatus.error{color:#DC2626;font-weight:700}
+  #gBtn{display:flex;justify-content:center}
+  #appBody{display:none}
+</style>
+</head>
+<body>
+
+<div id="gateOverlay">
+  <div class="kotak">
+    <h1>Laporan Bulanan K3</h1>
+    <p>Portal K3 Pusdiklat — masuk dengan akun Google yang sudah terdaftar.</p>
+    <div id="gBtn"></div>
+    <div id="gateStatus"></div>
+  </div>
+</div>
+
+<div id="appBody">
+<div class="stickyHead no-print">
+<div class="topbar">
+  <a href="/dashboard/" target="_top">&larr; Beranda</a>
+  <div class="judul">Laporan Bulanan K3</div>
+</div>
+
+<div class="toolbar">
+  <label>Tahun
+    <select id="selTahun"></select>
+  </label>
+  <label>Bulan
+    <select id="selBulan"></select>
+  </label>
+  <button class="btn no-print" id="btnTampil" style="background:#DCFCE7;color:var(--brand)">Tampilkan</button>
+  <div class="pisah"></div>
+  <label>Tanggal Cetak/Tanda Tangan
+    <input type="date" id="tglCetak">
+  </label>
+  <label>Jabatan Penandatangan 1
+    <input type="text" id="gmJabatan" style="min-width:160px">
+  </label>
+  <label>Nama Penandatangan 1
+    <input type="text" id="gmNama" style="min-width:220px">
+  </label>
+  <label>Jabatan Penandatangan 2
+    <input type="text" id="kamJabatan" style="min-width:160px">
+  </label>
+  <label>Nama Penandatangan 2
+    <input type="text" id="kamNama" style="min-width:220px">
+  </label>
+  <div class="pisah"></div>
+  <button class="btn btn-cetak" id="btnCetak">🖨 Cetak</button>
+  <span class="status" id="status"></span>
+</div>
+</div>
+
+<div class="wrap">
+  <div id="laporanArea">
+  <div class="halaman" id="halaman1">
+    <div class="lapKop">
+      <img class="lapKopLogo" alt="PLN" src="data:image/png;base64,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">
+      <div class="lapKopTeks">
+        <b>PT. PLN (PERSERO)</b>
+        <span>PUSAT PENDIDIKAN DAN PELATIHAN</span>
+      </div>
+    </div>
+    <div class="lapJudul">PERHITUNGAN SR, FR DAN AR<br>PT PLN (PERSERO) PUSAT PENDIDIKAN DAN PELATIHAN</div>
+    <div class="lapPeriode" id="lapPeriodeText">PERIODE : -</div>
+
+    <table class="lapTabel">
+      <thead>
+        <tr>
+          <th rowspan="3">No</th>
+          <th rowspan="3">Unit</th>
+          <th colspan="2">Tenaga Kerja</th>
+          <th colspan="4" rowspan="1">Jumlah Jam Kerja per Tahun</th>
+          <th id="thBulanSpan" colspan="10">Jumlah Jam Kerja per Bulan <span id="thBulanTahun">2026</span></th>
+          <th rowspan="3">Jam Kerja<br>per Hari<br>periode ini</th>
+          <th rowspan="3">Jumlah<br>Hari Kerja<br>periode ini</th>
+          <th rowspan="3">Jumlah Jam<br>Orang<br>periode ini</th>
+          <th rowspan="3">Jumlah jam<br>orang selamat<br>sejak Jan 2018</th>
+          <th rowspan="3">Jumlah<br>Kecelakaan</th>
+          <th rowspan="3">Jam<br>Hilang</th>
+          <th rowspan="3">Waktu<br>Kejadian</th>
+          <th rowspan="3">Jam kerja<br>selamat</th>
+          <th rowspan="3">Rasio<br>Kecelakaan<br>(AR)</th>
+          <th rowspan="3">FR</th>
+          <th rowspan="3">SR</th>
+        </tr>
+        <tr id="headerRow2">
+          <th rowspan="2">PLN</th>
+          <th rowspan="2">Alih Daya</th>
+          <th class="thTahun">2023</th><th class="thTahun">2024</th><th class="thTahun">2025</th><th class="thTahun">2026</th>
+          <th class="thBulan">Jan</th><th class="thBulan">Feb</th><th class="thBulan">Mar</th><th class="thBulan">Apr</th><th class="thBulan">Mei</th><th class="thBulan">Jun</th><th class="thBulan">Jul</th><th class="thBulan">Agu</th><th class="thBulan">Sep</th><th class="thBulan">Okt</th>
+        </tr>
+        <tr></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div class="catatan" style="margin-top:14px">
+      <b>Catatan :</b>
+      <div style="margin-top:4px">Koefisien Kerugian Hari :</div>
+      <table class="catatanKoef">
+        <tr><td>Meninggal</td><td>:</td><td>6000 jam</td></tr>
+        <tr><td>Luka Sedang &amp; Berat</td><td>:</td><td>40 jam</td></tr>
+        <tr><td>Luka Ringan</td><td>:</td><td>8 jam</td></tr>
+      </table>
+    </div>
+    <div class="ttd">
+      <div class="kolom">
+        <div>Mengetahui</div><div style="font-weight:700" id="ttdGmJabatan"></div>
+        <div class="ruang"></div>
+        <div class="nama" id="ttdGmNama"></div>
+      </div>
+      <div class="kolom">
+        <div id="ttdTanggal"></div>
+        <div>Dibuat oleh</div><div style="font-weight:700" id="ttdKamJabatan"></div>
+        <div class="ruang"></div>
+        <div class="nama" id="ttdKamNama"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="halaman" id="halaman2"></div>
+  <div class="halaman" id="halaman3"></div>
+  <div class="halaman" id="halaman4"></div>
+  <div class="halaman" id="halaman5"></div>
+  <div class="halaman" id="halaman6"></div>
+  <div class="halaman" id="halaman7"></div>
+  </div>
+</div>
+</div>
+
+<script>
+/* ============ Konfigurasi gas-pro-api ============ */
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxAmONSz4qhOdDnEeuqHJ0uYvk-MelfliaVrXBEW062VgZoTidH2FTQIxMEdMP_QF8urw/exec';
+const GOOGLE_CLIENT_ID = '804280593641-7t83h68kmlt1sa5qaglcuoh78059vgl0.apps.googleusercontent.com';
+let ID_TOKEN = null;
+
+// POST ke GAS - WAJIB text/plain, kalau application/json browser akan kirim OPTIONS
+// preflight dulu dan GAS tidak bisa menjawabnya (lihat skill gas-pro-api).
+async function gasPost(action, extra){
+  const res = await fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action: action, idToken: ID_TOKEN }, extra || {}))
+  });
+  return res.json();
+}
+
+function gateError(msg){
+  const el = document.getElementById('gateStatus');
+  el.textContent = msg;
+  el.classList.add('error');
+}
+
+async function handleCredentialResponse(response){
+  ID_TOKEN = response.credential;
+  try { sessionStorage.setItem('k3_idt_live', ID_TOKEN); } catch (e) {}
+  const el = document.getElementById('gateStatus');
+  el.classList.remove('error');
+  el.textContent = 'Memeriksa akses...';
+  try {
+    const hasil = await gasPost('checkAccess');
+    if (!hasil.success) { ID_TOKEN = null; try { sessionStorage.removeItem('k3_idt_live'); } catch (e) {} gateError(hasil.message || 'Akses ditolak.'); return; }
+    document.getElementById('gateOverlay').style.display = 'none';
+    document.getElementById('appBody').style.display = 'block';
+    tampilkan();
+  } catch (err) {
+    ID_TOKEN = null;
+    gateError('Gagal menghubungi server: ' + err.message);
+  }
+}
+
+window.onload = function(){
+  // Sesi login sebelumnya di tab ini (supaya refresh tidak perlu login ulang) - gagal/kedaluwarsa
+  // -> gerbang login biasa (lihat handleCredentialResponse).
+  try { const live = sessionStorage.getItem('k3_idt_live'); if (live) handleCredentialResponse({ credential: live }); } catch (e) {}
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleCredentialResponse });
+  google.accounts.id.renderButton(document.getElementById('gBtn'), { theme: 'filled_blue', size: 'large', text: 'signin_with' });
+};
+
+/* ============ Logika laporan (dipindah dari Laporan.html, data lewat GAS_URL) ============ */
+const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const BULAN_PENDEK = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+function isi2(el, opts, nilai){ el.innerHTML = opts.map(o => `<option value="${o.v}"${o.v==nilai?' selected':''}>${o.t}</option>`).join(''); }
+
+let JUMLAH_BULAN_TAMPIL = 10;
+let TAHUN_KOLOM_TAMPIL = [2023, 2024, 2025, 2026];
+function aturKolomDinamis(tahunTerpilih, bulanTerpilih){
+  TAHUN_KOLOM_TAMPIL = [3,2,1,0].map(d => Number(tahunTerpilih) - d);
+  document.getElementById('thBulanTahun').textContent = tahunTerpilih;
+  JUMLAH_BULAN_TAMPIL = BULAN_ID.indexOf(bulanTerpilih) + 1;
+  document.getElementById('thBulanSpan').colSpan = JUMLAH_BULAN_TAMPIL;
+  const baris = document.getElementById('headerRow2');
+  baris.querySelectorAll('.thTahun,.thBulan').forEach(el => el.remove());
+  TAHUN_KOLOM_TAMPIL.forEach(y => {
+    const th = document.createElement('th');
+    th.className = 'thTahun';
+    th.textContent = y;
+    baris.appendChild(th);
+  });
+  for (let i = 0; i < JUMLAH_BULAN_TAMPIL; i++) {
+    const th = document.createElement('th');
+    th.className = 'thBulan';
+    th.textContent = BULAN_PENDEK[i];
+    baris.appendChild(th);
+  }
+}
+
+const TTD_DEFAULT = { gm: 'Y ENDAH CAHYANINGRUM', kam: 'BINTANG DWI PUTRO', jabatanGm: 'GENERAL MANAGER', jabatanKam: 'MAN K3L DAN KAM' };
+
+(function initSelect(){
+  const now = new Date();
+  const tahunSekarang = now.getFullYear();
+  const tahunOpts = [tahunSekarang-1, tahunSekarang, tahunSekarang+1].map(y => ({v:y, t:y}));
+  isi2(document.getElementById('selTahun'), tahunOpts, tahunSekarang);
+  isi2(document.getElementById('selBulan'), BULAN_ID.map((b,i) => ({v:b, t:b})), BULAN_ID[now.getMonth()]);
+
+  let simpanan = {};
+  try { simpanan = JSON.parse(localStorage.getItem('lapTtdNama') || '{}'); } catch (e) {}
+  document.getElementById('gmNama').value = simpanan.gm || TTD_DEFAULT.gm;
+  document.getElementById('kamNama').value = simpanan.kam || TTD_DEFAULT.kam;
+  document.getElementById('gmJabatan').value = simpanan.jabatanGm || TTD_DEFAULT.jabatanGm;
+  document.getElementById('kamJabatan').value = simpanan.jabatanKam || TTD_DEFAULT.jabatanKam;
+
+  isiTglCetakDefault();
+})();
+
+function tglDefaultIso(tahun, bulanNama){
+  const bi = BULAN_ID.indexOf(bulanNama);
+  const t = new Date(bi === 11 ? Number(tahun) + 1 : Number(tahun), (bi + 1) % 12, 1);
+  return t.getFullYear() + '-' + ('0'+(t.getMonth()+1)).slice(-2) + '-' + ('0'+t.getDate()).slice(-2);
+}
+function isiTglCetakDefault(){
+  const el = document.getElementById('tglCetak');
+  if (!el.value) el.value = tglDefaultIso(document.getElementById('selTahun').value, document.getElementById('selBulan').value);
+}
+function formatTglIndo(iso){
+  const p = iso.split('-');
+  return 'Jakarta, ' + p[2] + ' ' + BULAN_ID[Number(p[1]) - 1] + ' ' + p[0];
+}
+document.getElementById('selBulan').addEventListener('change', isiTglCetakDefault);
+document.getElementById('selTahun').addEventListener('change', isiTglCetakDefault);
+
+function num(x){ return (x||0).toLocaleString('id-ID'); }
+function pct(x){ return (x||0).toFixed(4) + '%'; }
+function dec2(x){ return (x||0).toFixed(2); }
+function dec1(x){ return (x||0).toFixed(1); }
+function numAda(x, ada){ return ada ? num(x) : '-'; }
+
+function barisHtml(r, no, isTotal){
+  const kelas = isTotal ? ' class="total"' : '';
+  const namaUnit = isTotal ? 'PUSDIKLAT' : r.unit.toUpperCase();
+  return `<tr${kelas}>
+    <td>${isTotal ? '' : no}</td>
+    <td class="unit">${namaUnit}</td>
+    <td class="num">${numAda(r.pln, r.ada)}</td>
+    <td class="num">${numAda(r.tad, r.ada)}</td>
+    ${TAHUN_KOLOM_TAMPIL.map(y => `<td class="num">${num(r.tahun[y])}</td>`).join('')}
+    ${r.bulanIniTahun.slice(0, JUMLAH_BULAN_TAMPIL).map(v => `<td class="num">${num(v)}</td>`).join('')}
+    <td class="num">${isTotal ? '-' : numAda(r.jamHari, r.ada)}</td>
+    <td class="num">${isTotal ? '-' : numAda(r.hariKerja, r.ada)}</td>
+    <td class="num">${numAda(r.jamOrangPeriode, r.ada)}</td>
+    <td class="num">${num(r.jamOrangSelamat)}</td>
+    <td class="num">${isTotal ? '-' : numAda(r.kecelakaan, r.ada)}</td>
+    <td class="num">${isTotal ? '-' : numAda(r.jamHilang, r.ada)}</td>
+    <td>${r.waktuKejadian}</td>
+    <td class="num">${num(r.jamKerjaSelamat)}</td>
+    <td class="num">${r.ada ? pct(r.ar) : '-'}</td>
+    <td class="num">${r.ada ? dec2(r.fr) : '-'}</td>
+    <td class="num">${r.ada ? dec1(r.sr) : '-'}</td>
+  </tr>`;
+}
+
+function namaTtd(){
+  const gm = (document.getElementById('gmNama').value || TTD_DEFAULT.gm).trim().toUpperCase();
+  const kam = (document.getElementById('kamNama').value || TTD_DEFAULT.kam).trim().toUpperCase();
+  const jabatanGm = (document.getElementById('gmJabatan').value || TTD_DEFAULT.jabatanGm).trim().toUpperCase();
+  const jabatanKam = (document.getElementById('kamJabatan').value || TTD_DEFAULT.jabatanKam).trim().toUpperCase();
+  try { localStorage.setItem('lapTtdNama', JSON.stringify({ gm: gm, kam: kam, jabatanGm: jabatanGm, jabatanKam: jabatanKam })); } catch (e) {}
+  return { gm: gm, kam: kam, jabatanGm: jabatanGm, jabatanKam: jabatanKam };
+}
+
+async function tampilkan(){
+  const tahun = document.getElementById('selTahun').value;
+  const bulan = document.getElementById('selBulan').value;
+  aturKolomDinamis(tahun, bulan);
+  const ttd = namaTtd();
+  document.getElementById('ttdGmNama').textContent = ttd.gm;
+  document.getElementById('ttdKamNama').textContent = ttd.kam;
+  document.getElementById('ttdGmJabatan').textContent = ttd.jabatanGm;
+  document.getElementById('ttdKamJabatan').textContent = ttd.jabatanKam;
+  isiTglCetakDefault();
+  const tanggalLabel = formatTglIndo(document.getElementById('tglCetak').value);
+  document.getElementById('ttdTanggal').textContent = tanggalLabel;
+  const status = document.getElementById('status');
+  status.textContent = 'Memuat...';
+  try {
+    const hasil = await gasPost('laporanSrFrAr', { tahun: tahun, bulan: bulan });
+    if (!hasil.success) { status.textContent = 'Gagal memuat: ' + hasil.message; return; }
+    const d = hasil.laporan;
+    if (d.error) { status.textContent = 'Gagal memuat: ' + d.error; return; }
+    document.getElementById('lapPeriodeText').textContent = 'PERIODE : ' + d.bulan.toUpperCase() + ' ' + d.tahun;
+    let html = barisHtml(d.total, 0, true);
+    d.units.forEach((r, i) => { html += barisHtml(r, i + 1, false); });
+    document.getElementById('tbody').innerHTML = html;
+    status.textContent = 'Diperbarui ' + new Date(d.diperbarui).toLocaleString('id-ID');
+    await tampilkanKecelakaan(tahun, bulan, d.bulan + ' ' + d.tahun, tanggalLabel, ttd);
+  } catch (err) {
+    status.textContent = 'Gagal memuat (jaringan): ' + err.message;
+  }
+}
+
+/* ===================== Halaman 2-7 (Catatan Kecelakaan) ===================== */
+
+function kopKecilHtml(){
+  const src = document.querySelector('#halaman1 .lapKopLogo').src;
+  return `<div class="lapKop" style="margin-bottom:2px">
+      <img class="lapKopLogo" alt="PLN" src="${src}">
+      <div class="lapKopTeks"><b>PT. PLN (PERSERO)</b><span>PUSAT PENDIDIKAN DAN PELATIHAN</span></div>
+    </div>`;
+}
+
+function lampiranHeadHtml(){
+  return `<div class="lampiranHead">Lampiran I Keputusan Direksi PT PLN (Persero)<br>Formulir : Laporan dari Unit Induk Kepada Kantor Pusat</div>`;
+}
+
+function ttdGmKamHtml(tanggalLabel, ttd){
+  return `<div class="halTtd">
+    <div class="kolom" style="text-align:left"><b>${ttd.jabatanGm}</b><div class="ruang"></div><span class="nama">${ttd.gm}</span></div>
+    <div class="kolom" style="text-align:right"><div>${tanggalLabel}</div><b>${ttd.jabatanKam}</b><div class="ruang"></div><span class="nama">${ttd.kam}</span></div>
+  </div>`;
+}
+
+function halamanKategoriHtml(judulForm, nomorForm, periodeLabel, daftar, tanggalLabel, ttd){
+  const baris = daftar.length
+    ? daftar.map((x,i) => `<tr>
+        <td>${i+1}</td><td>${x.tanggal}</td><td class="kiri">${x.fungsi||''}</td><td class="kiri">${x.lokasi||''}</td>
+        <td>${x.akibat==='Luka Ringan'?'✓':''}</td><td>${x.akibat==='Luka Berat'?'✓':''}</td><td>${x.akibat==='Tewas'?'✓':''}</td>
+        <td>${x.kerugian ? num(x.kerugian) : ''}</td>
+      </tr>`).join('')
+    : `<tr><td></td>${Array(7).fill('<td class="nihilCell">NIHIL</td>').join('')}</tr>`;
+  return `${kopKecilHtml()}${lampiranHeadHtml()}
+    <div style="display:flex;align-items:flex-start">
+      <div style="min-width:28px;font-size:10.5px">${nomorForm}</div>
+      <div class="halJudul" style="flex:1">LAPORAN BULANAN<br>${judulForm}<br>PERIODE ${periodeLabel.toUpperCase()}</div>
+      <div style="min-width:28px"></div>
+    </div>
+    <table class="lapTabel2 lapTabelForm">
+      <thead><tr>
+        <th rowspan="2">NO.</th><th rowspan="2">TANGGAL<br>KEJADIAN</th><th rowspan="2">FUNGSI</th><th rowspan="2">LOKASI<br>KEJADIAN</th>
+        <th colspan="4">AKIBAT YANG DITIMBULKAN</th>
+      </tr><tr><th>LUKA RINGAN</th><th>LUKA BERAT</th><th>MENINGGAL</th><th>KERUGIAN MATERIAL</th></tr></thead>
+      <tbody>${baris}</tbody>
+    </table>
+    <div style="text-align:right;margin-top:16px">${tanggalLabel}</div>
+    <div style="text-align:right;font-weight:700">${ttd.jabatanGm}</div>
+    <div style="text-align:right;margin-top:90px;font-weight:700;text-decoration:underline">${ttd.gm}</div>`;
+}
+
+function tabel14Html(t14){
+  const semuaNol = Object.keys(t14).every(k => !t14[k]);
+  const padaKerja = ['Listrik','Mekanis','Terjatuh','Tertimpa','Terjepit','Tertabrak','Kimia','Kebakaran / Ledakan','Lain-lain','Penyakit Akibat Kerja / Meninggal Mendadak'];
+  const diluarKerja = ['Lalu Lintas','Lainnya'];
+  const header1 = ['LISTRIK','MEKANIS','TERJATUH','TERTIMPA','TERJEPIT','TERTABRAK','KIMIA','KEBAKARAN /<br>LEDAKAN','LAIN - LAIN','PENYAKIT AKIBAT<br>KERJA / MENINGGAL<br>MENDADAK'];
+  const header2 = ['LALU LINTAS','LAINNYA'];
+  const baris = semuaNol
+    ? `<tr><td></td><td class="kiri nihilCell">NIHIL</td>${padaKerja.concat(diluarKerja).map(() => '<td class="nihilCell">NIHIL</td>').join('')}</tr>`
+    : `<tr><td></td><td class="kiri"></td>${padaKerja.concat(diluarKerja).map(k => `<td>${t14[k]||''}</td>`).join('')}</tr>`;
+  return `<div class="subJudul">1.4&nbsp; Tabel Kecelakaan Kerja Menurut Penyebab</div>
+    <table class="lapTabel2 lapTabelForm">
+      <thead>
+        <tr><th rowspan="3">NO</th><th rowspan="3">UNIT/SUB UNIT &amp;<br>NAMA KORBAN</th><th colspan="${padaKerja.length+diluarKerja.length}">PENYEBAB KECELAKAAN KERJA</th></tr>
+        <tr><th colspan="${padaKerja.length}">KECELAKAAN PADA WAKTU KERJA</th><th colspan="${diluarKerja.length}">KECELAKAAN DILUAR WAKTU KERJA</th></tr>
+        <tr>${header1.map(h => `<th>${h}</th>`).join('')}${header2.map(h => `<th>${h}</th>`).join('')}</tr>
+      </thead>
+      <tbody>${baris}
+      <tr class="footTotal"><td colspan="2">TOTAL</td>${padaKerja.concat(diluarKerja).map(k => `<td>${t14[k]||0}</td>`).join('')}</tr></tbody>
+    </table>`;
+}
+
+function tabel1Triwulan(judul, nomor, kategori, data, twSekarang){
+  const baris = `<tr><td></td><td class="kiri nihilCell">NIHIL</td>${[1,2,3,4].map(tw => {
+    if (tw > twSekarang) return kategori.map(() => '<td></td>').join('');
+    const twNol = kategori.every(k => !data[tw][k]);
+    return kategori.map(k => twNol ? '<td class="nihilCell">NIHIL</td>' : `<td>${data[tw][k]||''}</td>`).join('');
+  }).join('')}</tr>`;
+  const total = {};
+  kategori.forEach(k => { total[k] = [1,2,3,4].filter(tw => tw <= twSekarang).reduce((s,tw) => s + (data[tw][k]||0), 0); });
+  return `<div class="subJudul">${nomor}&nbsp; ${judul}</div>
+    <table class="lapTabel2 lapTabelForm">
+      <thead>
+        <tr><th rowspan="2">NO</th><th rowspan="2">UNIT/SUB UNIT &amp; NAMA KORBAN</th><th colspan="${kategori.length}">TRIWULAN - I</th><th colspan="${kategori.length}">TRIWULAN - II</th><th colspan="${kategori.length}">TRIWULAN - III</th><th colspan="${kategori.length}">TRIWULAN - IV</th></tr>
+        <tr>${[1,2,3,4].map(() => kategori.map(k => `<th>${k.toUpperCase()}</th>`).join('')).join('')}</tr>
+      </thead>
+      <tbody>${baris}
+      <tr class="footTotal"><td colspan="2">TOTAL</td>${[1,2,3,4].map(tw => tw > twSekarang ? kategori.map(() => '<td></td>').join('') : kategori.map(k => `<td>${total[k]}</td>`).join('')).join('')}</tr></tbody>
+    </table>`;
+}
+
+function tabel17Html(t17){
+  const semuaNol = KEC_USIA_BRACKET.every(b => !t17[b]);
+  const baris = semuaNol ? `<tr><td></td><td class="kiri nihilCell">NIHIL</td>${KEC_USIA_BRACKET.map(() => '<td class="nihilCell">NIHIL</td>').join('')}</tr>`
+    : `<tr><td></td><td class="kiri"></td>${KEC_USIA_BRACKET.map(b => `<td>${t17[b]||''}</td>`).join('')}</tr>`;
+  return `<div class="subJudul">1.7&nbsp; Tabel Kecelakaan Kerja Menurut Kelompok Umur</div>
+    <table class="lapTabel2 lapTabelForm">
+      <thead><tr><th rowspan="2">NO</th><th rowspan="2">UNIT/SUB UNIT &amp; NAMA KORBAN</th>${KEC_USIA_BRACKET.map(b => `<th>${b}</th>`).join('')}</tr></thead>
+      <tbody>${baris}
+      <tr class="footTotal"><td colspan="2">TOTAL</td>${KEC_USIA_BRACKET.map(b => `<td>${t17[b]||0}</td>`).join('')}</tr></tbody>
+    </table>`;
+}
+
+function tabel18Html(t18){
+  const semuaNol = KEC_WAKTU_BRACKET.every(b => !t18[b]);
+  const baris = semuaNol ? `<tr><td></td><td class="kiri nihilCell">NIHIL</td>${KEC_WAKTU_BRACKET.map(() => '<td class="nihilCell">NIHIL</td>').join('')}</tr>`
+    : `<tr><td></td><td class="kiri"></td>${KEC_WAKTU_BRACKET.map(b => `<td>${t18[b]||''}</td>`).join('')}</tr>`;
+  return `<div class="subJudul">1.8&nbsp; Tabel Kecelakaan Kerja Menurut Waktu Kerja</div>
+    <table class="lapTabel2 lapTabelForm">
+      <thead><tr><th rowspan="2">NO</th><th rowspan="2">UNIT/SUB UNIT &amp; NAMA KORBAN</th><th colspan="${KEC_WAKTU_BRACKET.length}">WAKTU KERJA (PUKUL)</th></tr>
+      <tr>${KEC_WAKTU_BRACKET.map(b => `<th>${b}</th>`).join('')}</tr></thead>
+      <tbody>${baris}
+      <tr class="footTotal"><td colspan="2">TOTAL</td>${KEC_WAKTU_BRACKET.map(b => `<td>${t18[b]||0}</td>`).join('')}</tr></tbody>
+    </table>`;
+}
+
+function tabel19Html(t19, baris19){
+  const jenis = ['Kebakaran','Kerusakan Instalasi','Bencana Alam','Kecelakaan Kerja'];
+  const kosong = baris19.length === 0;
+  const isi = kosong ? `<tr><td></td><td class="kiri nihilCell">NIHIL</td>${jenis.map(() => '<td class="nihilCell">NIHIL</td><td class="nihilCell">NIHIL</td>').join('')}<td class="nihilCell">NIHIL</td><td class="nihilCell">NIHIL</td><td></td></tr>`
+    : baris19.map(b => `<tr>
+        <td class="kiri">${b.unit}</td><td class="kiri">${b.uraian}</td>
+        ${jenis.map(j => j===b.jenis ? `<td>✓</td><td>${num(b.nilai)}</td>` : '<td></td><td></td>').join('')}
+        <td></td><td></td><td></td>
+      </tr>`).join('');
+  const totalNilai = jenis.reduce((s,j) => s + (t19[j] ? t19[j].nilai : 0), 0);
+  return `<div class="subJudul">1.9&nbsp; Kerugian Akibat Kecelakaan Kerja</div>
+    <table class="lapTabel2 lapTabelForm">
+      <thead>
+        <tr><th rowspan="2">NO</th><th rowspan="2">UNIT/SUB UNIT &amp; URAIAN</th>${jenis.map(j => `<th colspan="2">${j.toUpperCase()}</th>`).join('')}<th colspan="2">TOTAL</th><th rowspan="2">KETERANGAN</th></tr>
+        <tr>${jenis.map(() => '<th>TERJADI</th><th>NILAI (x Rp 1000)</th>').join('')}<th>TERJADI</th><th>NILAI (x Rp 1000)</th></tr>
+      </thead>
+      <tbody>${isi}
+      <tr class="footTotal"><td colspan="2">TOTAL</td>${jenis.map(j => `<td>${t19[j]?t19[j].terjadi:0}</td><td>${num(t19[j]?t19[j].nilai:0)}</td>`).join('')}<td>${baris19.length}</td><td>${num(totalNilai)}</td><td></td></tr></tbody>
+    </table>`;
+}
+
+const KEC_USIA_BRACKET = ['20-24','25-29','30-34','35-39','40-44','45-49','50-54','>55'];
+const KEC_WAKTU_BRACKET = ['06-08','08-12','12-13','13-16','16-18','18-22','22-06'];
+
+function triwulanDariBulan(bulanNama){ return Math.floor(BULAN_ID.indexOf(bulanNama) / 3) + 1; }
+
+async function tampilkanKecelakaan(tahun, bulan, periodeLabel, tanggalLabel, ttd){
+  const twSekarang = triwulanDariBulan(bulan);
+  try {
+    const hasil = await gasPost('laporanKecelakaan', { tahun: tahun, bulan: bulan });
+    if (!hasil.success) return;
+    const d = hasil.laporan;
+    if (d.error) return;
+    document.getElementById('halaman2').innerHTML = halamanKategoriHtml('KECELAKAAN KERJA &amp; PAK/ PAHK', '1.1', periodeLabel, d.perKategori['Kecelakaan Kerja & PAK/PAHK'], tanggalLabel, ttd);
+    document.getElementById('halaman3').innerHTML = halamanKategoriHtml('KECELAKAAN INSTALASI', '1.2', periodeLabel, d.perKategori['Kecelakaan Instalasi'], tanggalLabel, ttd);
+    document.getElementById('halaman4').innerHTML = halamanKategoriHtml('KECELAKAAN MASYARAKAT UMUM', '1.3', periodeLabel, d.perKategori['Kecelakaan Masyarakat Umum'], tanggalLabel, ttd);
+    document.getElementById('halaman5').innerHTML = tabel14Html(d.t14) + tabel1Triwulan('Tabel Kecelakaan Kerja Menurut Akibat Saat Kecelakaan', '1.5', ['Tewas','Luka Berat','Luka Ringan','Tanpa Luka'], d.t15, twSekarang);
+    document.getElementById('halaman6').innerHTML = tabel1Triwulan('Tabel Kecelakaan Kerja Menurut Hasil Perawatan', '1.6', ['Tewas','Cacat','Tanpa Cacat'], d.t16, twSekarang) + tabel17Html(d.t17);
+    document.getElementById('halaman7').innerHTML = tabel18Html(d.t18) + tabel19Html(d.t19, d.t19Baris) + ttdGmKamHtml(tanggalLabel, ttd);
+  } catch (err) { /* diam - halaman kecelakaan opsional kalau gagal */ }
+}
+
+document.getElementById('btnTampil').addEventListener('click', tampilkan);
+document.getElementById('btnCetak').addEventListener('click', function () { window.print(); });
+</script>
+</body>
+</html>

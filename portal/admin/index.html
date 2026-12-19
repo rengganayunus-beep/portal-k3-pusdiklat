@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola Akses · Portal K3 Pusdiklat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{color-scheme:light;--bg:#EEF2F7;--card:#FFFFFF;--ink:#1E293B;--ink2:#475569;--mute:#64748B;--line:#DBE2EA;--brand:#047857;--topbar:#0A4595;--cta:#FFB800;--cta-ink:#0F3D2A;--ok:#15803D;--ok-soft:#E6F6EC;--bad:#DC2626;--bad-soft:#FEF2F2;--dev:#B45309;--dev-soft:#FEF3E2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:'Source Sans 3',system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.5}
+header{background:var(--topbar);color:#fff;padding:18px 16px}
+header .in,main{max-width:640px;margin:0 auto}
+header a{color:#C9D8EE;font-size:14px;text-decoration:none;font-weight:600}
+h1{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:30px;margin:6px 0 2px;line-height:1.1}
+header p{margin:0;color:#C9D8EE;font-size:14px}
+main{padding:20px 16px 48px;display:flex;flex-direction:column;gap:22px}
+h2{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:22px;margin:0;display:flex;align-items:center;gap:8px}
+.count{font-family:system-ui;font-size:13px;background:var(--cta);color:var(--cta-ink);border-radius:999px;padding:1px 9px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.item .em{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.item .nm{font-weight:700}
+.item .kp{font-size:14px;color:var(--ink2)}
+.item .tm{font-size:12px;color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row.between{justify-content:space-between;align-items:center}
+button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 18px;border-radius:8px;border:0;cursor:pointer}
+button[disabled]{opacity:.55;cursor:wait}
+.yes{background:var(--ok);color:#fff;flex:1}
+.no{background:var(--bad-soft);color:var(--bad);flex:1}
+.revoke{background:transparent;color:var(--bad);border:1px solid var(--line);min-height:36px;padding:0 12px;font-size:13px}
+.unitsel{font:inherit;font-size:14px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+.tag.unit{background:#FFF3DC;color:#9A6200}.tag.user{background:#EEF2F1;color:#41564F}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#DCFCE7;color:var(--brand)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:16px;color:var(--mute);font-size:14px;text-align:center}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.add{background:var(--brand);color:#fff}
+input:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:600px;margin:0 auto;padding:12px 14px;border-radius:8px;font-size:14px;font-weight:600}
+#toast.ok{background:var(--ok);color:#fff}
+#toast.err{background:var(--bad);color:#fff}
+
+#gateOverlay{position:fixed;inset:0;background:var(--topbar);display:flex;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:18px;color:#fff;font-family:Arial,Helvetica,sans-serif}
+#gateOverlay .kotak{background:#fff;color:var(--ink);border-radius:14px;padding:32px 36px;max-width:360px;text-align:center;box-shadow:0 12px 40px #0005}
+#gateOverlay h1{font-size:17px;margin:0 0 6px;font-family:inherit}
+#gateOverlay p{font-size:13px;color:var(--mute);margin:0 0 18px}
+#gateStatus{font-size:12.5px;color:var(--mute);min-height:18px;margin-top:10px}
+#gateStatus.error{color:var(--bad);font-weight:700}
+#gBtn{display:flex;justify-content:center}
+#appBody{display:none}
+
+/* ===== Tema terang hijau (seragam dengan portal, 2026-12-07) ===== */
+:root{--bg:#F2F5F4;--card:#FFFFFF;--ink:#14231F;--ink2:#41564F;--mute:#6B7F78;--line:#E1E8E5;--brand:#0E8F6E;--topbar:#0C3A33;--cta:#FFB800;--cta-ink:#0C3A33;--ok:#0B6F55;--ok-soft:#DDF4EC;--bad:#C0282D;--bad-soft:#FDECEC;--dev:#9A6200;--dev-soft:#FFF3DC}
+body,#gateOverlay{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em;font-weight:800}
+header{background:linear-gradient(120deg,#0C3A33 0%,#0F5A4B 100%);padding:22px 16px 26px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-30px;top:50%;width:200px;height:200px;transform:translateY(-50%);opacity:.12;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 25 6.5v7.2c0 6.3-4.6 11.2-11 12.3C7.6 24.9 3 20 3 13.7V6.5L14 2Z' fill='none' stroke='white' stroke-width='1.2'/%3E%3Cpath d='M9 14.5l3.4 3.3L19.5 10' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+header .in{position:relative;z-index:1}
+header a{color:#BFE6D8}header p{color:#BFE6D8}
+h1{font-size:28px}
+.item{border-radius:16px;box-shadow:0 1px 2px #0c3a330d}
+.item .nm{font-weight:800}
+button{border-radius:12px;font-weight:700}
+.yes{background:var(--ok)}.add{background:var(--brand)}
+.tag{background:#DDF4EC;color:#0B6F55}
+.count{background:var(--cta);color:var(--cta-ink)}
+input{border-radius:12px}
+input:focus,button:focus-visible{outline:3px solid #3DDC97;outline-offset:1px}
+#toast{border-radius:12px}
+/* gerbang login */
+#gateOverlay{background:linear-gradient(120deg,#0C3A33 0%,#0F5A4B 100%);overflow:hidden}
+#gateOverlay::after{content:"";position:absolute;right:-6%;top:50%;width:min(48vw,560px);height:min(48vw,560px);transform:translateY(-50%);opacity:.1;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 25 6.5v7.2c0 6.3-4.6 11.2-11 12.3C7.6 24.9 3 20 3 13.7V6.5L14 2Z' fill='none' stroke='white' stroke-width='1.2'/%3E%3Cpath d='M9 14.5l3.4 3.3L19.5 10' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#gateOverlay .kotak{position:relative;z-index:1;width:min(92vw,420px);max-width:none;border-radius:20px;padding:30px 28px;box-shadow:0 20px 50px #00000040}
+#gateOverlay .kotak::before{content:"KELOLA AKSES · ADMIN PUSAT";display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#0B6F55;background:#DDF4EC;padding:6px 13px;border-radius:999px;margin-bottom:14px}
+#gateOverlay h1{font-size:24px;font-weight:800;margin:0 0 6px}
+#gateOverlay p{font-size:14.5px;color:var(--ink2);line-height:1.55}
+#gateStatus{font-size:14px}
+#gateStatus.cek{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;color:#0B6F55;min-height:40px}
+#gateStatus.cek::before{content:"";width:22px;height:22px;border-radius:50%;border:3px solid #DDF4EC;border-top-color:#0E8F6E;animation:gr .8s linear infinite}
+@keyframes gr{to{transform:rotate(360deg)}}
+#gateOverlay.cek #gBtn{display:none}
+</style>
+</head>
+<body>
+
+<div id="gateOverlay">
+  <div class="kotak">
+    <h1>Kelola Akses</h1>
+    <p>Khusus Admin Pusat K3L &amp; KAM Pusdiklat — masuk dengan akun Google Admin Pusat.</p>
+    <div id="gBtn"></div>
+    <div id="gateStatus"></div>
+  </div>
+</div>
+
+<div id="appBody">
+<header><div class="in">
+  <a href="/dashboard/" target="_top">← Kembali ke dashboard</a>
+  <h1>Kelola Akses</h1>
+  <p>Admin Pusat: <span id="meEmail"></span></p>
+</div></header>
+<main>
+  <section>
+    <div class="row between"><h2>Permintaan masuk <span class="count" id="nPending">0</span></h2></div>
+    <div class="list" id="pending"><div class="empty">Memuat…</div></div>
+  </section>
+
+  <section>
+    <h2>Tambah email langsung</h2>
+    <form id="fAdd" style="margin-top:10px">
+      <input id="addEmail" type="email" inputmode="email" autocomplete="off" placeholder="nama@gmail.com" required>
+      <button class="add" type="submit">Tambah</button>
+    </form>
+    <div class="row" style="margin-top:8px"><select class="unitsel" id="addUnit" aria-label="Peran akun baru"></select></div>
+  </section>
+
+  <section>
+    <h2>Sudah punya akses <span class="count" id="nAllowed" style="background:#DCFCE7;color:#047857">0</span></h2>
+    <div class="list" id="allowed" style="margin-top:10px"></div>
+  </section>
+</main>
+<div id="toast" hidden></div>
+</div>
+
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxAmONSz4qhOdDnEeuqHJ0uYvk-MelfliaVrXBEW062VgZoTidH2FTQIxMEdMP_QF8urw/exec';
+const GOOGLE_CLIENT_ID = '804280593641-7t83h68kmlt1sa5qaglcuoh78059vgl0.apps.googleusercontent.com';
+let ID_TOKEN = null;
+let ME = '';
+
+async function gasPost(action, extra){
+  const res = await fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action: action, idToken: ID_TOKEN }, extra || {}))
+  });
+  return res.json();
+}
+
+function gateError(msg){
+  const el = document.getElementById('gateStatus');
+  el.textContent = msg;
+  el.classList.remove('cek');
+  document.getElementById('gateOverlay').classList.remove('cek');
+  el.classList.add('error');
+}
+
+async function handleCredentialResponse(response){
+  ID_TOKEN = response.credential;
+  try { sessionStorage.setItem('k3_idt_live', ID_TOKEN); } catch (e) {}
+  const el = document.getElementById('gateStatus');
+  el.classList.remove('error');
+  el.classList.add('cek');
+  document.getElementById('gateOverlay').classList.add('cek');
+  el.textContent = 'Memeriksa akses...';
+  try {
+    const hasil = await gasPost('checkAccess');
+    if (!hasil.success) { ID_TOKEN = null; try { sessionStorage.removeItem('k3_idt_live'); } catch (e) {} gateError(hasil.message || 'Akses ditolak.'); return; }
+    if (!hasil.admin) { ID_TOKEN = null; try { sessionStorage.removeItem('k3_idt_live'); } catch (e) {} gateError('Akun ' + hasil.email + ' bukan Admin Pusat. Halaman ini khusus Admin Pusat K3.'); return; }
+    ME = hasil.email;
+    document.getElementById('meEmail').textContent = ME;
+    document.getElementById('gateOverlay').style.display = 'none';
+    document.getElementById('appBody').style.display = 'block';
+    muatData();
+  } catch (err) {
+    ID_TOKEN = null;
+    gateError('Gagal menghubungi server: ' + err.message);
+  }
+}
+
+window.onload = function(){
+  // Masuk otomatis kalau datang dari tombol "Kelola Akses" di Dashboard (token dititipkan
+  // sebentar), atau dari sesi login sebelumnya di tab ini (supaya refresh tidak perlu login
+  // ulang) - gagal/kedaluwarsa -> gerbang login biasa.
+  try {
+    const t = sessionStorage.getItem('k3_idt');
+    if (t) { sessionStorage.removeItem('k3_idt'); handleCredentialResponse({ credential: t }); }
+    else { const live = sessionStorage.getItem('k3_idt_live'); if (live) handleCredentialResponse({ credential: live }); }
+  } catch (e) {}
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleCredentialResponse });
+  google.accounts.id.renderButton(document.getElementById('gBtn'), { theme: 'filled_blue', size: 'large', text: 'signin_with' });
+};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(cls,text){var t=document.getElementById('toast');t.className=cls;t.textContent=text;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true;},3200);}
+function waktu(iso){try{return new Date(iso).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return iso;}}
+
+// Peran (2026-12-15): Admin Pusat = daftar admin; Admin Unit = punya kode unit; Pengguna = tanpa unit.
+var UNIT_NAMES={};
+function opsiUnit(pilih){
+  return '<option value="">Pengguna (semua unit)</option>'+Object.keys(UNIT_NAMES).sort().map(function(k){
+    return '<option value="'+k+'"'+(k===pilih?' selected':'')+'>Admin Unit · '+k+' '+esc(UNIT_NAMES[k])+'</option>';
+  }).join('');
+}
+function render(d){
+  UNIT_NAMES=d.unitNames||{};
+  var units=d.units||{};
+  var au=document.getElementById('addUnit'),keep=au.value;au.innerHTML=opsiUnit(keep);
+  document.getElementById('nPending').textContent=d.pending.length;
+  document.getElementById('nAllowed').textContent=d.allowed.length;
+  document.getElementById('pending').innerHTML=d.pending.length?d.pending.map(function(r){
+    return '<div class="item"><div class="nm">'+esc(r.nama)+'</div><div class="em">'+esc(r.email)+'</div>'
+      +(r.keperluan?'<div class="kp">'+esc(r.keperluan)+'</div>':'')
+      +'<div class="tm">Diminta '+esc(waktu(r.waktu))+'</div>'
+      +'<div class="row"><select class="unitsel" data-unit-for="'+esc(r.email)+'" aria-label="Peran untuk '+esc(r.email)+'">'+opsiUnit('')+'</select></div>'
+      +'<div class="row"><button class="yes" data-act="setujui" data-email="'+esc(r.email)+'">Setujui</button>'
+      +'<button class="no" data-act="tolak" data-email="'+esc(r.email)+'">Tolak</button></div></div>';
+  }).join(''):'<div class="empty">Tidak ada permintaan yang menunggu.</div>';
+  document.getElementById('allowed').innerHTML=d.allowed.map(function(e){
+    var isAdmin=d.admins.indexOf(e)!==-1,u=units[e]||'';
+    var tag=isAdmin?'<span class="tag">Admin Pusat</span>':(u?'<span class="tag unit">Admin Unit · '+esc(u+' '+(UNIT_NAMES[u]||''))+'</span>':'<span class="tag user">Pengguna</span>');
+    return '<div class="item"><div class="row between"><span class="em">'+esc(e)+'</span>'+tag+'</div>'
+      +(isAdmin?'':'<div class="row between"><select class="unitsel" data-atur-unit="'+esc(e)+'" aria-label="Ubah peran '+esc(e)+'">'+opsiUnit(u)+'</select>'
+      +'<button class="revoke" data-act="cabut" data-email="'+esc(e)+'">Cabut</button></div>')
+      +'</div>';
+  }).join('');
+}
+
+async function muatData(){
+  try {
+    const hasil = await gasPost('adminData');
+    if (!hasil.success) { document.getElementById('pending').innerHTML = '<div class="empty">'+esc(hasil.message||'Gagal memuat data.')+'</div>'; return; }
+    render(hasil.data);
+  } catch (err) {
+    document.getElementById('pending').innerHTML = '<div class="empty">'+esc(err.message||'Gagal memuat data.')+'</div>';
+  }
+}
+
+async function aksi(action, targetEmail, btn, okText, unit){
+  if (btn) btn.disabled = true;
+  try {
+    const extra = { targetEmail: targetEmail };
+    if (unit !== undefined) extra.unit = unit;
+    const hasil = await gasPost(action, extra);
+    if (!hasil.success) { if (btn) btn.disabled = false; toast('err', hasil.message || 'Gagal. Coba lagi.'); return; }
+    render(hasil.data);
+    if (okText) toast('ok', okText);
+  } catch (err) {
+    if (btn) btn.disabled = false;
+    toast('err', err.message || 'Gagal. Coba lagi.');
+  }
+}
+
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('button[data-act]');if(!b)return;
+  var act=b.getAttribute('data-act'),em=b.getAttribute('data-email');
+  if(act==='cabut'&&b.getAttribute('data-confirm')!=='1'){
+    b.setAttribute('data-confirm','1');b.textContent='Yakin cabut?';
+    setTimeout(function(){if(b.isConnected){b.removeAttribute('data-confirm');b.textContent='Cabut';}},4000);
+    return;
+  }
+  var pesan={setujui:'Akses disetujui: '+em,tolak:'Permintaan ditolak: '+em,cabut:'Akses dicabut: '+em}[act];
+  var unit;
+  if(act==='setujui'){var sel=document.querySelector('select[data-unit-for="'+CSS.escape(em)+'"]');unit=sel?sel.value:'';}
+  aksi(act,em,b,pesan,unit);
+});
+
+document.addEventListener('change',function(ev){
+  var s=ev.target.closest('select[data-atur-unit]');if(!s)return;
+  var em=s.getAttribute('data-atur-unit');s.disabled=true;
+  aksi('aturUnit',em,null,'Peran diperbarui: '+em,s.value).then(function(){if(s.isConnected)s.disabled=false;});
+});
+
+document.getElementById('fAdd').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var inp=document.getElementById('addEmail'),v=inp.value.trim();
+  if(!v)return;
+  aksi('tambahManual',v,ev.submitter,'Ditambahkan: '+v.toLowerCase(),document.getElementById('addUnit').value);
+  inp.value='';
+});
+</script>
+</body>
+</html>

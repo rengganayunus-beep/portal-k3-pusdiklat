@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk · Portal K3 Pusdiklat</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C3A33">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+*{box-sizing:border-box}
+:root{--hero:#0C3A33;--brand:#0E8F6E;--mint:#3DDC97;--ink:#14231F;--ink2:#41564F;--mute:#6B7F78;--line:#E1E8E5;--amber:#FFB800;--bad:#C0282D;--bad-soft:#FDECEC}
+html,body{margin:0;min-height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(120deg,#0C3A33 0%,#0F5A4B 100%);min-height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:hidden}
+body::after{content:"";position:absolute;right:-6%;top:50%;width:min(48vw,560px);height:min(48vw,560px);transform:translateY(-50%);opacity:.1;pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 25 6.5v7.2c0 6.3-4.6 11.2-11 12.3C7.6 24.9 3 20 3 13.7V6.5L14 2Z' fill='none' stroke='white' stroke-width='1.2'/%3E%3Cpath d='M9 14.5l3.4 3.3L19.5 10' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.top{position:relative;z-index:1;padding:18px 20px}
+.top a{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+.top svg{width:26px;height:26px}
+main{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:16px 16px 40px}
+.card{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:30px 28px;box-shadow:0 20px 50px #00000040;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0B6F55;background:#DDF4EC;padding:6px 13px;border-radius:999px}
+h1{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:14px 0 6px;line-height:1.2}
+p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.55}
+.st{display:none;flex-direction:column;align-items:center;gap:16px;margin-top:22px}
+.st.on{display:flex}
+.ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
+.ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ico.ok{background:#DDF4EC;color:#0B6F55}.ico.warn{background:#FFF3DC;color:#9A6200}.ico.err{background:var(--bad-soft);color:var(--bad)}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid #DDF4EC;border-top-color:var(--brand);animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.mail{display:inline-block;max-width:100%;overflow-wrap:anywhere;font-weight:700;background:#F2F5F4;border:1px solid var(--line);padding:5px 12px;border-radius:999px;font-size:13.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:12px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:0}
+.btn.primary{background:var(--amber);color:#0C3A33}.btn.primary:hover{filter:brightness(1.06)}
+.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.line:hover{border-color:var(--brand)}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.note{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:7px;justify-content:center}
+.note svg{width:14px;height:14px;flex-shrink:0}
+#gbtn{min-height:44px;display:flex;justify-content:center}
+.back{display:inline-block;margin-top:18px;color:#0B6F55;font-weight:600;font-size:13px;text-decoration:none}
+.demo{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0E2B27;color:#BFE6D8;font-size:12px;padding:8px 12px;display:none;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+.demo.on{display:flex}
+.demo button{font:inherit;font-weight:700;border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+
+.split{width:100%;max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:center}
+.intro{color:#fff}
+.intro .eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#BFE6D8;background:#ffffff1a;border:1px solid #ffffff26;padding:6px 13px;border-radius:999px}
+.intro h2{font-size:clamp(32px,4.4vw,46px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:16px 0 14px}
+.intro h2{background:none}
+.intro p{color:#BFE6D8;font-size:16px;max-width:44ch}
+.intro ul{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.intro li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.intro li i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#3DDC97;color:#0C3A33;font-weight:800;font-size:13px}
+.steps{display:flex;justify-content:center;gap:6px;margin-bottom:4px}
+.steps b{font-size:12px;font-weight:700;color:var(--mute);padding:5px 12px;border-radius:999px;background:#F2F5F4}
+.steps b.on{background:#DDF4EC;color:#0B6F55}
+.steps b.done{background:#0E8F6E;color:#fff}
+.card{max-width:none;padding:28px 28px 24px}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:28px;max-width:440px}.intro ul{display:none}.intro h2{font-size:30px}body::after{opacity:.06}}
+.alt{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:-2px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;font-weight:600}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.alt-t{font-size:13px;color:var(--mute)}
+.alt.sorot .alt-t{color:#9A6200;font-weight:600}
+.alt.sorot .btn{background:var(--amber);border-color:var(--amber);color:#0C3A33}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html" aria-label="Kembali ke beranda"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2 25 6.5v7.2c0 6.3-4.6 11.2-11 12.3C7.6 24.9 3 20 3 13.7V6.5L14 2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14.5l3.4 3.3L19.5 10" fill="none" stroke="#3DDC97" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Portal K3 Pusdiklat</a></div>
+<main>
+  <div class="split">
+  <aside class="intro"><span class="eyebrow">Portal K3L &amp; KAM Pusdiklat</span><h2>Selamat datang kembali.</h2><p>Masuk sekali dengan akun Gmail yang terdaftar. Sistem mengenali Anda dan langsung membuka dashboard kinerja K3, Lingkungan, dan Keamanan.</p><ul><li><i>1</i>Pilih akun Google</li><li><i>2</i>Akses diperiksa otomatis</li><li><i>3</i>Dashboard terbuka</li></ul></aside>
+  <div class="card" role="region" aria-live="polite">
+    <div class="steps" id="steps"><b class="on" data-n="1">Akun</b><b data-n="2">Periksa</b><b data-n="3">Dashboard</b></div>
+
+    <section class="st on" id="s-awal">
+      <div style="margin-top:-8px"><h1>Masuk ke Portal</h1><p>Pilih akun Google (Gmail) Anda. Jika sudah terdaftar, Anda langsung dibawa ke dashboard.</p></div>
+      <div id="gbtn"></div>
+      <div class="alt" id="alt">
+        <div class="or"><span>atau</span></div>
+        <p class="alt-t" id="alt-t">Chrome ini belum login Google, tidak menampilkan akun, atau Gmail Anda belum terdaftar?</p>
+        <a class="btn line" href="https://script.google.com/macros/s/AKfycby1Ayua8Jqd6UJPuzB9QifTZSqlM53n0EaTva_J8Wb_OiDRdAAQbt7TVWLZ2qyyVOHKZA/exec" target="_top">Daftarkan Akun</a>
+      </div>
+      <p class="note"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Hanya akun yang didaftarkan admin K3 yang dapat membuka data.</p>
+    </section>
+
+    <section class="st" id="s-cek">
+      <div class="spin" aria-hidden="true"></div>
+      <div><h1 style="margin-top:0">Memeriksa akses…</h1><p><span class="mail" data-mail></span></p></div>
+    </section>
+
+    <section class="st" id="s-ok">
+      <div class="ico ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div><h1 style="margin-top:0">Akun terdaftar</h1><p><span class="mail" data-mail></span></p><p style="margin-top:10px">Membuka dashboard…</p></div>
+    </section>
+
+    <section class="st" id="s-belum">
+      <div class="ico warn"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+      <div><h1 style="margin-top:0">Gmail belum terdaftar</h1><p><span class="mail" data-mail></span></p><p style="margin-top:10px">Ajukan pendaftaran. Admin K3 akan memeriksa dan menyetujuinya.</p></div>
+      <a class="btn primary" id="daftar" href="https://script.google.com/macros/s/AKfycby1Ayua8Jqd6UJPuzB9QifTZSqlM53n0EaTva_J8Wb_OiDRdAAQbt7TVWLZ2qyyVOHKZA/exec" target="_top">Daftarkan Akun</a>
+      <button class="btn line" type="button" data-ulang>Gunakan akun Google lain</button>
+    </section>
+
+    <section class="st" id="s-galat">
+      <div class="ico err"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16v.01"/></svg></div>
+      <div><h1 style="margin-top:0">Belum bisa memeriksa akses</h1><p id="galat-pesan">Server tidak merespons. Periksa koneksi lalu coba lagi.</p></div>
+      <button class="btn primary" type="button" data-ulang>Coba lagi</button>
+    </section>
+
+    <a class="back" href="index.html">← Kembali ke beranda</a>
+  </div>
+  </div>
+</main>
+<div class="demo" id="demo"><span>Pratinjau status:</span>
+  <button data-d="awal">Awal</button><button data-d="cek">Memeriksa</button><button data-d="ok">Terdaftar</button><button data-d="belum">Belum terdaftar</button><button data-d="galat">Galat</button><button data-d="tanpa">Chrome tanpa akun</button></div>
+
+<script>
+const GAS_URL='https://script.google.com/macros/s/AKfycbxAmONSz4qhOdDnEeuqHJ0uYvk-MelfliaVrXBEW062VgZoTidH2FTQIxMEdMP_QF8urw/exec';
+const GOOGLE_CLIENT_ID='804280593641-7t83h68kmlt1sa5qaglcuoh78059vgl0.apps.googleusercontent.com';
+const DASHBOARD='/dashboard/';
+const $=s=>document.querySelector(s);
+function tampil(n){document.querySelectorAll('.st').forEach(e=>e.classList.toggle('on',e.id==='s-'+n));
+  const k={awal:1,cek:2,ok:3,belum:2,galat:2}[n]||1;
+  document.querySelectorAll('#steps b').forEach(b=>{const x=+b.dataset.n;b.classList.toggle('done',x<k||(n==='ok'&&x===3));b.classList.toggle('on',x===k&&n!=='ok')})}
+function surel(tok){try{const p=tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(p)))).email||''}catch(e){return ''}}
+function sorot(t){const a=$('#alt');if(!a)return;a.classList.add('sorot');$('#alt-t').textContent=t}
+function setMail(m){document.querySelectorAll('[data-mail]').forEach(e=>e.textContent=m)}
+
+async function onCred(res){
+  window.__ada=1; const tok=res.credential, m=surel(tok);
+  setMail(m); tampil('cek');
+  try{
+    const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'checkAccess',idToken:tok})});
+    const j=await r.json();
+    if(j&&j.success){
+      tampil('ok');
+      try{sessionStorage.setItem('k3_idt',tok)}catch(e){}
+      setTimeout(()=>{location.href=DASHBOARD},700);
+    }else{ tampil('belum'); }
+  }catch(err){
+    $('#galat-pesan').textContent='Server tidak merespons ('+err.message+'). Periksa koneksi lalu coba lagi.';
+    tampil('galat');
+  }
+}
+function mulaiGoogle(){
+  if(!(window.google&&google.accounts&&google.accounts.id)){ if(!window.__t0)window.__t0=Date.now(); if(Date.now()-window.__t0>6000){sorot('Google tidak terdeteksi di browser ini. Anda tetap bisa mengajukan pendaftaran.');return} return setTimeout(mulaiGoogle,200)}
+  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onCred,auto_select:true,cancel_on_tap_outside:false});
+  google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large',text:'continue_with',shape:'pill',width:300});
+  // One Tap kadang dilewati Google walau akun ADA (cooldown/FedCM/dsb) - sinyal itu TIDAK dipakai
+  // lagi untuk memicu peringatan "tidak ada akun", supaya tidak salah tampil ke user yang akunnya
+  // justru terdeteksi normal lewat tombol render di atas (lihat screenshot akun yunusrengga@gmail.com
+  // yang ikut salah kena pesan ini, 2026-12-07). Tombol "Daftarkan Akun" tetap selalu tampil di bawah
+  // sebagai opsi tenang, tanpa perlu auto-highlight yang keliru.
+  google.accounts.id.prompt(); // masuk otomatis bila akun Google sudah dipilih sebelumnya
+}
+document.querySelectorAll('[data-ulang]').forEach(b=>b.addEventListener('click',()=>{
+  try{google.accounts.id.disableAutoSelect()}catch(e){}
+  tampil('awal'); try{google.accounts.id.prompt()}catch(e){}
+}));
+/* Mode pratinjau: tambahkan #demo di alamat untuk melihat tiap status tanpa Google */
+if(location.hash.indexOf('demo')>-1||!/(\.vercel\.app|^localhost|^127\.0\.0\.1)$/.test(location.hostname)){
+  $('#demo').classList.add('on'); setMail('nama.anda@gmail.com');
+  $('#gbtn').innerHTML='<button class="btn line" type="button" style="max-width:300px;border-radius:999px;background:#1a73e8;color:#fff;border:0" onclick="tampil(\'cek\');setTimeout(()=>tampil(\'ok\'),1200)">Lanjutkan dengan Google (contoh)</button>';
+  document.querySelectorAll('#demo [data-d]').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.d==='tanpa'){tampil('awal');sorot('Tidak ada akun Google yang terdeteksi di Chrome ini. Masuk dengan tombol di atas, atau daftarkan akun.');$('#gbtn').innerHTML='<p class="alt-t" style="color:#B45309">(Tombol Google tidak muncul karena tidak ada akun)</p>'} else tampil(b.dataset.d)}));
+}else{ mulaiGoogle(); }
+</script>
+</body>
+</html>
