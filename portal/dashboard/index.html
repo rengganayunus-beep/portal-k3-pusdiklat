@@ -856,6 +856,104 @@ html[data-tema="gelap"][data-warna="terang"] .hero-judul .bidang-tg button[aria-
   html[data-tema="gelap"][data-warna="terang"] .hero-judul .bidang-tg button{flex:1;justify-content:center;padding:7px 6px;font-size:12.5px;gap:5px}
 }
 .ik{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;margin-right:.4em;flex-shrink:0}
+/* Roadmap Kompetensi Lingkungan 2027-2031 (2026-12-22) - hero gunung + peta jalur warna.
+   Semua aturan dibatasi #roadmap-lingkungan. */
+#roadmap-lingkungan button:focus-visible{outline:3px solid #F5C542;outline-offset:2px}
+#roadmap-lingkungan h2{font-size:clamp(26px,3.4vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0}
+#roadmap-lingkungan .gulir{overflow-x:auto;border-radius:22px}
+#roadmap-lingkungan .gn{position:relative;aspect-ratio:1200/540;border-radius:22px;overflow:hidden;background:#BFE6EA}
+#roadmap-lingkungan .gn>svg{position:absolute;inset:0;width:100%;height:100%}
+#roadmap-lingkungan .gn .jd{position:absolute;left:3.5%;top:6.5%;width:47%;color:#0C3A33}
+#roadmap-lingkungan .gn .jd p{font-size:16px;margin:10px 0 0;color:#1D4A43}
+#roadmap-lingkungan .gn .jd b{font-weight:800}
+#roadmap-lingkungan .tg{position:absolute;transform:translate(-50%,-100%);width:158px;font:inherit;border:0;background:none;padding:0 0 16px;cursor:pointer;color:#14231F}
+#roadmap-lingkungan .tg span{display:block;background:#fff;border-radius:14px;padding:9px 10px;box-shadow:0 6px 16px #0C3A3338;text-align:center}
+#roadmap-lingkungan .tg b{display:block;font-size:23px;line-height:1.05;font-weight:800}
+#roadmap-lingkungan .tg small{display:block;font-size:12.5px;line-height:1.25;font-weight:600;margin-top:3px}
+#roadmap-lingkungan .tg::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#fff;border:5px solid #0E8F6E}
+#roadmap-lingkungan .tg:hover span{transform:translateY(-3px)}
+#roadmap-lingkungan .tg[aria-pressed=true] span{background:#F5C542}
+#roadmap-lingkungan .tg[aria-pressed=true]::after{border-color:#F5C542;background:#0C3A33}
+#roadmap-lingkungan .det{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;align-content:start}
+#roadmap-lingkungan .ik{grid-row:1/20;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff}
+#roadmap-lingkungan .ik svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#roadmap-lingkungan .det h4{font-size:16px;font-weight:800;line-height:1.3;font-family:inherit}
+#roadmap-lingkungan .det p{font-size:13.5px;line-height:1.45;color:var(--ink2);margin:4px 0 0}
+#roadmap-lingkungan .mt{font-size:13px;color:var(--ink2);margin-top:6px!important}
+#roadmap-lingkungan .mt b{color:#A35400}
+#roadmap-lingkungan .bj{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+#roadmap-lingkungan .bj>p{font-size:15.5px;color:var(--ink2);margin:8px 0 20px;max-width:70ch}
+#roadmap-lingkungan .mr{min-width:760px;display:grid;grid-template-columns:clamp(132px,15%,150px) repeat(5,minmax(0,1fr))}
+#roadmap-lingkungan .mr .th{padding:0 8px 12px;font-size:22px;font-weight:800}
+#roadmap-lingkungan .mr .th small{display:block;font-size:12px;font-weight:600;color:var(--ink2);line-height:1.3}
+#roadmap-lingkungan .mr .ln{color:#fff;border-radius:14px 0 0 14px;margin:5px 0;padding:14px 12px;font-weight:800;font-size:15px;line-height:1.25;background:var(--c)}
+#roadmap-lingkungan .mr .sl{position:relative;margin:5px 0;padding:10px 7px;background:color-mix(in srgb,var(--c) 11%,#fff);display:flex;flex-direction:column;gap:6px;justify-content:center}
+#roadmap-lingkungan .mr .sl::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:var(--c);opacity:.45}
+#roadmap-lingkungan .mr .sl.z{border-radius:0 14px 14px 0}
+#roadmap-lingkungan .st{position:relative;font:inherit;font-size:12.5px;font-weight:700;line-height:1.3;text-align:left;border:2px solid var(--c);background:#fff;color:#14231F;border-radius:10px;padding:7px 9px;cursor:pointer;min-height:36px;overflow-wrap:anywhere}
+#roadmap-lingkungan .st.t{background:var(--c);color:#fff}
+#roadmap-lingkungan .st:hover{transform:scale(1.03)}
+#roadmap-lingkungan .st[aria-pressed=true]{outline:3px solid #F5C542;outline-offset:1px}
+#roadmap-lingkungan .det{margin-top:18px;border:0;background:#EAF3F0;padding:20px}
+#roadmap-lingkungan .kt{font-size:13.5px;color:var(--ink2);margin-top:12px}
+#roadmap-lingkungan #rkl-isi{container-type:inline-size}
+@container(max-width:900px){
+#roadmap-lingkungan .bj{padding:18px 14px}
+}
+@container(max-width:700px){
+#roadmap-lingkungan .gn{min-width:0;aspect-ratio:auto;height:auto;display:block}
+#roadmap-lingkungan .gn>svg{position:static;display:block;height:auto}
+#roadmap-lingkungan .gn .jd{position:static;width:auto;padding:18px 16px 10px}
+#roadmap-lingkungan .gn .jd p{font-size:15px}
+#roadmap-lingkungan .gn .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;padding:12px;background:#2F9469}
+#roadmap-lingkungan .tg{position:static!important;transform:none;width:100%;padding:0}
+#roadmap-lingkungan .tg::after{display:none}
+#roadmap-lingkungan .tg span{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px}
+#roadmap-lingkungan .tg small{font-size:14px;margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+#roadmap-lingkungan .tg span,#roadmap-lingkungan .st{transition:transform .15s}
+#roadmap-lingkungan .kincir{animation:rklPutar 9s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rklPutar{to{transform:rotate(360deg)}}
+}
+#roadmap-lingkungan .bj{margin-top:18px}
+#roadmap-lingkungan .bj>p{margin:0 0 18px}
+#roadmap-lingkungan .mr .th,#roadmap-lingkungan .mr .sl{transition:opacity .15s}
+#roadmap-lingkungan .mr .redup{opacity:.22}
+#roadmap-lingkungan .mr .th.on{color:#0B7A5E}
+#roadmap-lingkungan .mr .det{grid-column:1/-1;margin:4px 0 12px;position:relative;grid-template-columns:44px minmax(0,1fr) 44px}
+#roadmap-lingkungan .det .tt{grid-column:3;grid-row:1/20;width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:#14231F;font:700 22px/1 inherit;font-family:inherit;cursor:pointer}
+#roadmap-lingkungan .det .is{grid-column:2}
+#roadmap-lingkungan .det .ps{grid-column:1/-1;border-top:1px solid #C9DDD6;margin-top:14px;padding-top:14px}
+#roadmap-lingkungan .ps h5{font-size:15px;font-weight:800;margin:0 0 10px;font-family:inherit}
+#roadmap-lingkungan .ps ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+#roadmap-lingkungan .ps li{background:#fff;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.35;min-width:0}
+#roadmap-lingkungan .ps li b{display:block;font-size:13.5px}
+#roadmap-lingkungan .ps li span{display:block;color:#0B6F55;font-weight:600}
+#roadmap-lingkungan .ps li .jb{color:var(--ink2);font-weight:400;font-size:12.5px}
+#roadmap-lingkungan .ps em{font-style:normal;color:#A35400}
+#roadmap-lingkungan .info{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--ink2);margin-bottom:18px;min-height:44px}
+#roadmap-lingkungan .info button{font:inherit;font-weight:700;color:#0B7A5E;background:none;border:0;min-height:44px;padding:0;text-decoration:underline;cursor:pointer}
+@container(min-width:701px) and (max-width:900px){
+#roadmap-lingkungan .tg{width:120px}
+#roadmap-lingkungan .tg small{font-size:11.5px}
+#roadmap-lingkungan .gn .jd h2{font-size:26px!important}
+}
+@container(min-width:481px) and (max-width:900px){
+#roadmap-lingkungan .st{padding:7px 6px;font-size:12px}
+#roadmap-lingkungan .mr .sl{padding-inline:4px}
+}
+@container(max-width:480px){
+#roadmap-lingkungan .mr{display:block;min-width:0}
+#roadmap-lingkungan .mr>.th,#roadmap-lingkungan .mr>.sd{display:none}
+#roadmap-lingkungan .mr .ln{border-radius:12px 12px 0 0;margin:14px 0 0;padding:10px 12px}
+#roadmap-lingkungan .mr .sl{margin:0;padding:10px;border-radius:0!important}
+#roadmap-lingkungan .mr .sl::after{content:attr(data-y);order:-1;font-weight:800;font-size:14px}
+#roadmap-lingkungan .mr .sl::before,#roadmap-lingkungan .mr .sl.ko,#roadmap-lingkungan .mr .redup,#roadmap-lingkungan .mr .ln.nol{display:none}
+#roadmap-lingkungan .st{min-height:44px;font-size:14px}
+#roadmap-lingkungan .mr .det{margin:8px 0;padding:14px}
+#roadmap-lingkungan .mr .sl{align-items:stretch}
+}
 </style>
 </head>
 <body>
@@ -1580,6 +1678,7 @@ html[data-tema="gelap"][data-warna="terang"] .hero-judul .bidang-tg button[aria-
     <div class="sn-label">Lingkungan</div>
     <a href="#atas"><span class="k"></span>Ringkasan</a>
     <a href="#sampah-lingkungan"><span class="k"></span>Sampah Non B3</a>
+    <a href="#roadmap-lingkungan"><span class="k"></span>Roadmap Kompetensi</a>
     <a href="/admin/" target="_top" class="admin-only-link" style="display:none" onclick="try{if(ID_TOKEN)sessionStorage.setItem('k3_idt',ID_TOKEN)}catch(e){}"><span class="k"></span>Kelola Akses</a>
   </nav>
   <div class="side-content">
@@ -1645,8 +1744,12 @@ html[data-tema="gelap"][data-warna="terang"] .hero-judul .bidang-tg button[aria-
     </article>
   </section>
 
+  <section class="block" id="roadmap-lingkungan" aria-label="Roadmap Kompetensi Lingkungan">
+    <div id="rkl-isi"><p class="note" id="rkl-tunggu">Memuat Roadmap Kompetensi dari Google Sheet…</p></div>
+  </section>
+
   <section class="block">
-    <div class="ch"><div><h3>Bidang Lingkungan</h3><p>Modul lain selain Pengelolaan Sampah Non B3 belum dibangun di bidang ini.</p></div>
+    <div class="ch"><div><h3>Bidang Lingkungan</h3><p>Modul lain selain Pengelolaan Sampah Non B3 dan Roadmap Kompetensi belum dibangun di bidang ini.</p></div>
       <span class="badge b-plan">Belum Dibangun</span></div>
   </section>
   </div>
@@ -2135,6 +2238,58 @@ document.getElementById('satpam-tg').addEventListener('click', function () {
   const p = document.getElementById('satpam-list'), buka = p.hidden;
   p.hidden = !buka; this.setAttribute('aria-expanded', String(buka)); this.textContent = buka ? 'Sembunyikan ▴' : 'Tampilkan ▾';
 });
+
+/* ---------- Lingkungan: Roadmap Kompetensi 2027-2031 (2026-12-22) ----------
+   Sumber: ringkasRoadmap_() (apps_script_data), baca workbook "Roadmap Kompetensi Lingkungan"
+   milik tim Lingkungan. Nama peserta datang dari server setelah login; NIP tidak dikirim. */
+const renderRoadmapLingkungan=(function(){
+let D=[],JML={personil:0,unit:0,orang:[]},SIDIK='';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const T={2027:['Foundation & Compliance','Kepatuhan, validasi kompetensi pascasertifikasi, pemantauan dan efisiensi dasar.'],2028:['Professional Competency','Kompetensi profesional, audit, LCA, konservasi air dan pengendalian pencemaran.'],2029:['Optimization & Efficiency','Efisiensi sumber daya, minimisasi limbah, biaya lingkungan dan sertifikasi profesional.'],2030:['Sustainability & Decarbonization','Emisi GRK, dekarbonisasi, ekonomi sirkular, biodiversitas dan ESG.'],2031:['Leadership & Innovation','Tingkat ahli, digitalisasi, analitik data, kepemimpinan dan replikasi inovasi.']};
+const Y=Object.keys(T);
+const L=[['Kepatuhan & Sistem','#0B7A5E','<path d="M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/>',[1,2,3,5,6,10,11,12,16,17,25,33,38]],
+['Air','#1673B1','<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',[4,13,15,19,24]],
+['Energi & Iklim','#B4600F','<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',[7,9,22,26,27,28,32]],
+['Limbah, Sirkular & Ekosistem','#5B7A1E','<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>',[8,18,20,29,30,31,37]],
+['Daur Hidup, Digital & Kepemimpinan','#7049B8','<path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.900 6.400 20l1.300-6.200L3 9.500l6.300-.7z"/>',[14,21,23,34,35,36,39,40]]];
+// Bidang keahlian tidak ada di Sheet: 40 program awal dipetakan dari nomor ID, program baru ditebak dari kata kuncinya.
+const KATA=[[1,/\bair\b|water/i],[2,/energi|energy|emisi|karbon|carbon|iklim|climate|green (office|building)/i],[3,/limbah|waste|3R|sirkular|circular|biodivers|ekosistem|resource/i],[4,/LCA|life cycle|digital|data|AI\b|leadership|inovasi|cost/i]];
+const jalur=p=>L.find(x=>x[3].includes(+p.id.slice(-3))&&+p.id.slice(-3)<=40)||L[(KATA.find(k=>k[1].test(p.bidang+' '+p.prog))||[0])[0]];
+const ik=p=>`<span class="ik" style="background:${p.l[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${p.l[2]}</svg></span>`;
+const mt=p=>`<p class="mt">${p.pri==='Tinggi'?'<b>Prioritas tinggi</b>':'Prioritas menengah'} · ${esc(p.wkt||'semester belum diisi')}${p.ps?` · ${p.ps} peserta`:''}${p.st&&p.st!=='Belum direncanakan'?` · ${esc(p.st.toLowerCase())}`:''}</p>`;
+const nm=s=>s.toLowerCase().replace(/(^|[\s.'-])([a-z])/g,(m,a,c)=>a+c.toUpperCase());
+const jb=s=>nm(s).replace(/\b(Tl|K3l|K3|Kam|Sof)\b/g,x=>x.toUpperCase()).replace(/\bDan\b/g,'dan');
+const pes=p=>{const x=(p.peserta||[]).map(([i,s])=>({...JML.orang[i],s}));return `<div class="ps"><h5>Nama peserta${x.length?` (${x.length})`:''}</h5>${x.length?`<ul>${x.map(o=>`<li><b>${esc(nm(o.n))}</b><span>${esc(o.u)}${o.s&&o.s!=='Belum'?` · <em>${esc(o.s)}</em>`:''}</span><span class="jb">${esc(jb(o.j))}</span></li>`).join('')}</ul>`:'<p>Nama peserta program ini belum diisi di Google Sheet.</p>'}</div>`};
+const det=p=>`<div class="det">${ik(p)}<button class="tt" aria-label="Tutup rincian">×</button><div class="is"><h4>${esc(p.bidang)}</h4><p>${esc(p.prog)}</p><p><b>Hasil:</b> ${esc(p.out)}</p><p><b>Untuk:</b> ${esc(p.sas)}</p><p class="mt">${p.th}, ${esc((T[p.th]||[''])[0])}</p>${mt(p)}</div>${JML.orang?pes(p):''}</div>`;
+const k=document.getElementById('rkl-isi');let th='',id='ENV-2027-004';
+const pohon=(x,y,s,c='#1E7A55')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6v-14h-6z" fill="#6B4A2B"/><path d="M0-62l20 28H10l14 22H-24l14-22h-10z" fill="${c}"/></g>`;
+const kincir=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0L-1.500-90h3L3 0z" fill="#fff"/><g transform="translate(0 -90)"><g class="kincir"><circle r="42" fill="none"/><path d="M0 0L-4-14 0-42 3-14zM0 0L14 3 36 21 10 10zM0 0L-10 10-36 21-14 3z" fill="#fff"/></g><circle r="4" fill="#D7E5E1"/></g></g>`;
+const R='M-20 560C40 560 60 505 120 500S230 530 270 490 300 420 370 420 480 460 530 410 540 360 620 355 740 380 780 330 790 265 860 260 960 275 990 230 1010 165 1070 155';
+const M=[[10,92.6],[30.8,77.8],[51.7,65.7],[71.7,48.1],[89.2,28.7]];
+function A(){return `<div class="gn"><div class="jd"><h2>Roadmap Kompetensi Lingkungan</h2><p><b>${D.length} program</b> sampai 2031, untuk <b>${JML.personil} personil</b> di <b>${JML.unit} unit</b>.</p></div>
+<svg viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="720" cy="120" r="58" fill="#FFE08A"/><g fill="#fff" opacity=".85"><path d="M560 215h110a18 18 0 0 0-8-34 30 30 0 0 0-56-8 22 22 0 0 0-46 42z"/><path d="M840 82h80a14 14 0 0 0-6-26 24 24 0 0 0-44-6 17 17 0 0 0-30 32z"/></g>
+<path d="M0 400L170 290 300 370 480 250 640 340 800 190 960 270 1120 120 1200 170V600H0z" fill="#93CFC4"/><path d="M0 470L200 380 420 390 600 290 760 300 900 170 1080 70 1200 140V600H0z" fill="#5DB795"/>
+<path d="M0 500C160 420 280 440 370 385S560 350 640 320 780 270 860 225 1000 150 1080 118 1160 150 1200 170V600H0z" fill="#3BA377"/>
+<path d="M0 600V575C240 570 420 540 620 470S1000 380 1200 300V600z" fill="#2B8A62"/>
+<path d="${R}" fill="none" stroke="#F7F1DC" stroke-width="30" stroke-linecap="round"/><path d="${R}" fill="none" stroke="#D9A21B" stroke-width="3" stroke-dasharray="14 12"/>
+<ellipse cx="290" cy="525" rx="58" ry="11" fill="#6CC5DE"/><path d="M262 524q12-6 24 0t24 0" fill="none" stroke="#fff" stroke-width="3"/>
+<g transform="translate(462 528)"><path d="M0 0v-46h70v46z" fill="#fff"/><path d="M-6-46L35-68 76-46z" fill="#0E8F6E"/><path d="M10-34h12v12H10zM30-34h12v12H30zM50-34h12v12H50zM29-15h14V0H29z" fill="#9CD3E4"/></g>
+<g fill="#17537E" stroke="#fff" stroke-width="2"><path d="M690 480l14-28h52l-10 28zM762 468l14-28h52l-10 28z"/></g>
+${kincir(930,430,1.15)}${kincir(1010,395,.95)}${kincir(1130,370,1.2)}
+${[[190,470,.6],[400,575,1],[570,540,1],[590,555,1.200],[640,535,.9],[850,520,1.300],[890,540,1],[1060,510,1.300],[1100,535,1.500],[1160,520,1.200],[700,330,.5],[960,205,.45],[760,575,1.300],[985,570,1.500],[385,535,.9]].map((a,i)=>pohon(...a,i%3?'#17694A':'#0F5A3F')).join('')}
+</svg><div class="tl">${Y.map((y,i)=>`<button class="tg" data-th="${y}" aria-pressed="${y===th}" style="left:${M[i][0]}%;top:${M[i][1]}%"><span><b>${y}</b><small>${esc(T[y][0])}</small></span></button>`).join('')}</div></div>`}
+function B(){return `<div class="bj"><div class="info" aria-live="polite">${th?`<span><b>${th}, ${esc(T[th][0])}.</b> ${esc(T[th][1])}</span><button data-th="${th}">Tampilkan semua tahun</button>`:'<span>Setiap warna adalah satu bidang keahlian. Kotak berwarna penuh berarti prioritas tinggi. Klik program untuk melihat rinciannya.</span>'}</div><div class="gulir"><div class="mr"><div class="sd"></div>${Y.map(y=>`<div class="th${th?(y===th?' on':' redup'):''}">${y}<small>${esc(T[y][0])}</small></div>`).join('')}${L.map(l=>{const p=D.find(p=>p.id===id&&p.l===l);return `<div class="ln${th&&!D.some(p=>p.l===l&&p.th==th)?' nol':''}" style="--c:${l[1]}">${esc(l[0])}</div>`+Y.map((y,i)=>{const ps=D.filter(p=>p.l===l&&p.th==y);return `<div class="sl${i==4?' z':''}${ps.length?'':' ko'}${th&&y!==th?' redup':''}" data-y="${y}" style="--c:${l[1]}">${ps.map(p=>`<button class="st${p.pri==='Tinggi'?' t':''}" data-id="${esc(p.id)}" aria-expanded="${p.id===id}" aria-pressed="${p.id===id}">${esc(p.bidang)}</button>`).join('')}</div>`}).join('')+(p?det(p):'')}).join('')}</div></div></div>`}
+const gb=()=>{const g=k.querySelector('.gulir'),s=g?g.scrollLeft:0;k.innerHTML=A()+B();k.querySelector('.gulir').scrollLeft=s};
+k.onclick=e=>{const b=e.target.closest('[data-th],[data-id],.tt');if(!b)return;let s;
+if(b.dataset.th){th=th===b.dataset.th?'':b.dataset.th;const p=D.find(p=>p.id===id);if(p&&th&&p.th!=th)id='';s=`.tg[data-th="${b.dataset.th}"]`}
+else{const lama=id;id=b.dataset.id&&b.dataset.id!==id?b.dataset.id:'';const p=D.find(p=>p.id===id);if(p&&th&&p.th!=th)th='';s=`[data-id="${b.dataset.id||lama}"]`}
+gb();k.querySelector(s)?.focus({preventScroll:true})};
+return function(d){
+  // muatDataLive_ memanggil ini tiap 30 detik: gambar ulang hanya kalau isi Sheet berubah.
+  const s=JSON.stringify([d.program,d.orang,d.unit]);if(s===SIDIK)return;SIDIK=s;
+  D=d.program.map(p=>({...p,l:jalur(p)}));JML=d;gb();
+};
+})();
 
 /* ---------- Lingkungan: Pengelolaan Sampah Non B3 (2026-12-03) ---------- */
 // Sumber: ringkasSampah_() (apps_script_data) - baca sheet "rekap" workbook "FORM pengelolaan
@@ -3393,6 +3548,9 @@ function terimaJK(d) {
   if (JK_SHEET.indexOf('http') === 0) document.getElementById('jk-actions').innerHTML = `<a class="btn ghost" href="${JK_SHEET}" target="_blank" rel="noopener">Buka Google Sheet input jam kerja (khusus pengelola)</a>`;
 }
 function terimaData(res) {
+  const rkl = res && res.roadmap;
+  if (rkl && rkl.program && rkl.program.length) { try { renderRoadmapLingkungan(rkl); } catch (e) { console.error(e); } }
+  else { const t = document.getElementById('rkl-tunggu'); if (t && res) t.textContent = 'Roadmap Kompetensi belum bisa dibaca dari Google Sheet' + (rkl && rkl.error ? ': ' + rkl.error : '.'); }
   if (res && res.jk && !res.jk.error && res.jk.units) { try { terimaJK(res.jk); } catch (e) { console.error(e); } }
   if (res && res.inspekta && !res.inspekta.error) { try { terimaInspekta(res.inspekta); } catch (e) { console.error(e); } }
   if (res && res.p2k3 && !res.p2k3.error && res.p2k3.total) { try { renderP2K3(res.p2k3, true); } catch (e) { console.error(e); } }
@@ -4501,7 +4659,7 @@ document.getElementById('pk-ev-tg').addEventListener('click', function () {
     guard: '<path d="M5 10.5C5 6.4 8 4 12 4s7 2.4 7 6.5"/><path d="M3.5 10.5h17M7 10.5v1.8a5 5 0 0 0 10 0v-1.8"/><path d="M12 5.6l.7 1.4 1.5.2-1.1 1.1.3 1.5-1.4-.8-1.4.8.3-1.5-1.1-1.1 1.5-.2z"/><path d="M6 20c.6-2.6 3-4 6-4s5.4 1.4 6 4"/>'
   };
   const svg = n => '<svg viewBox="0 0 24 24" aria-hidden="true">' + (P[n] || P.plus) + '</svg>';
-  const IKON_LINK = { '#atas': 'home', '#lisensi': 'fire', '#p3k': 'plusbox', '#sertpers': 'badge', '#a': 'ext', '#b': 'gauge', '#c': 'leaf', '#d': 'clock', '#p2k3': 'users', '#e': 'plus', '#sampah-lingkungan': 'trash', '#satpam-keamanan': 'id', '#regu-satpam-keamanan': 'users', '#audit-smp-keamanan': 'clip', '/admin/': 'key' };
+  const IKON_LINK = { '#atas': 'home', '#lisensi': 'fire', '#p3k': 'plusbox', '#sertpers': 'badge', '#a': 'ext', '#b': 'gauge', '#c': 'leaf', '#d': 'clock', '#p2k3': 'users', '#e': 'plus', '#sampah-lingkungan': 'trash', '#roadmap-lingkungan': 'badge', '#satpam-keamanan': 'id', '#regu-satpam-keamanan': 'users', '#audit-smp-keamanan': 'clip', '/admin/': 'key' };
   document.querySelectorAll('.side-nav a').forEach(a => {
     let k = a.querySelector('.k');
     if (!k) { k = document.createElement('span'); k.className = 'k'; a.prepend(k); }
